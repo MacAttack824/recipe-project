@@ -35,9 +35,12 @@ def welcome_prompt():
         print("Was it bad!? Let's delete a recipe!")
 
         recipe_manager.view_recipes()
-
-        recipe_id = int(input("Enter the ID of the recipe you want to delete: "))
-        recipe_manager.delete_recipe(recipe_id=recipe_id)
+        try:
+            recipe_id = int(input("Enter the ID of the recipe you want to delete: "))
+        except ValueError:
+            print("Enter a recipe ID from the list")
+        else:
+            recipe_manager.delete_recipe(recipe_id=recipe_id)
 
     elif desire.lower() == "view":
         print("Let's see what recipes we have already!")

@@ -114,25 +114,3 @@ class SupabaseRecipeRepo:
             .execute()
         )
         return response.data
-
-
-if __name__ == "__main__":
-    repo = SupabaseRecipeRepo()
-    recipes = repo.get_all()
-    print(f"Found {len(recipes)} recipes.")
-
-    # print_out(recipes)
-    # if recipes:
-    #     print(recipes[0].recipe_id)
-    # print(repo.add_step(recipe_id=23, step_number=1, instructions="boil water"))
-    # print(repo.get_steps(recipe_id=24))
-    # print("Ingredient lookup:", repo.find_ingredient("mushrooms"))
-    # print(repo.add_ingredient(ingredient_name="mushrooms", ingredient_type="fresh"))
-    # matches = repo.find_ingredient("mushrooms")
-    # if matches:
-    #     print(f"Reusing ingredient #{matches[0]['ingredient_id']}")
-    # print(
-    #     repo.add_recipe_ingredient(
-    #         recipe_id=23, ingredient_id=14, quantity=1, unit="pound"
-    #     )
-    # )
