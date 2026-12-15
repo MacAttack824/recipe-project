@@ -10,7 +10,7 @@ recipe_manager = RecipeManager(repository=repo)
 
 
 def welcome_prompt():
-    print("Welcome to the Recipe Manager!")
+    print("\nWelcome to the Recipe Manager!")
     print(
         "You can Meal Plan, add recipes, view recipes and saved recipes, edit recipes, and delete recipes."
     )
@@ -28,7 +28,8 @@ def welcome_prompt():
 
     elif desire.lower() == "edit":
         print("Ok! Let's edit a recipe!")
-        repo.edit()
+        # repo.edit()
+        print("Editing isn't available yet!")
 
     elif desire.lower() == "delete":
         print("Was it bad!? Let's delete a recipe!")

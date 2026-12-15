@@ -21,7 +21,6 @@ class RecipeManager:
         sides = elements_of_recipe.add_sides()
         tags = elements_of_recipe.add_tags()
 
-        print(f"adding recipe named {name}")
         recipe = Recipe(
             recipe_name=name,
             # pantry_ingredients=pantry_ingredients,
@@ -56,6 +55,7 @@ class RecipeManager:
                     quantity=quantity,
                     unit=unit,
                 )
+        print(f"adding recipe named {name}")
 
     def view_recipes(self):
         recipes = self.repository.get_all()
