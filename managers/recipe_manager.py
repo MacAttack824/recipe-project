@@ -21,16 +21,28 @@ class RecipeManager:
 
         print(f"adding recipe named {name}")
         recipe = Recipe(
-            name=name,
-            pantry_ingredients=pantry_ingredients,
+            recipe_name=name,
+            # pantry_ingredients=pantry_ingredients,
             ingredients=ingredients,
             cook_time=cook_time,
+            servings=4,
             steps=steps,
             cuisine_style=cuisine_style,
+            recipe_type="main",
             sides=sides,
-            tags=tags,
+            # tags=tags,
         )
-        self.repository.add_recipe(recipe=recipe)
+        # self.repository.add_recipe(recipe=recipe)
+        saved_rows = self.repository.add_recipe(recipe=recipe)
+        recipe.recipe_id = saved_rows[0]["recipe_id"]
+        print(f"Saved recipe #{recipe.recipe_id}")
+        # print(f"Steps collected: {recipe.steps!r}")
+        for step_number, instructions in enumerate(recipe.steps, start=1):
+            self.repository.add_step(
+                recipe_id=recipe.recipe_id,
+                step_number=step_number,
+                instructions=instructions,
+            )
 
     def view_recipes(self):
         recipes = self.repository.get_all()
@@ -45,9 +57,10 @@ class RecipeManager:
 
         for recipe in recipes:
             print(
-                f"{recipe['id']}: "
-                f"{recipe['recipe_name'].title()} "
-                f"- {recipe['cook_time']} minutes"
+                f"{recipe.recipe_name.title()} "
+                f"- {recipe.cook_time} minutes"
+                f" - ID # {recipe.recipe_id}"
+                f" - Steps: {len(recipe.steps)}"
             )
 
         print("***************************\n")

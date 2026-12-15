@@ -3,6 +3,7 @@ from managers.recipe_manager import RecipeManager
 
 # from repositories.memory_recipe_repo import MemoryRecipeRepo
 from repositories.supabase_recipe_repo import SupabaseRecipeRepo
+from meal_planner import MealPlanner
 
 repo = SupabaseRecipeRepo()
 recipe_manager = RecipeManager(repository=repo)
@@ -39,7 +40,6 @@ def welcome_prompt():
 
     elif desire.lower() == "view":
         print("Let's see what recipes we have already!")
-        repo.get_all()
         recipe_manager.view_recipes()
 
     elif (
@@ -54,7 +54,14 @@ def welcome_prompt():
         print(f"Great! Let's plan meals for {desire} days!")
         desire_int = int(desire)
         days = desire_int
-        print(days)
+        meal_planner = MealPlanner(repo)
+        try:
+            meal_plan = meal_planner.generate_meal_plan(days)
+        except ValueError as error:
+            print(error)
+        else:
+            for day, recipe in enumerate(meal_plan, start=1):
+                print(f"Day {day}: {recipe.recipe_name.title()}")
 
     elif desire.lower() == "exit":
         print("Goodbye!")
