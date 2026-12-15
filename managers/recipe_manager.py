@@ -12,6 +12,8 @@ class RecipeManager:
     def add_recipe(self, name: str):
 
         ingredients = elements_of_recipe.add_ingredient()
+        for ingredient_name, quantity, unit in ingredients:
+            print(f"{quantity:g} {unit} of {ingredient_name}")
         pantry_ingredients = elements_of_recipe.add_pantry_ingredient()
         cook_time = elements_of_recipe.add_cook_time()
         steps = elements_of_recipe.add_steps()
@@ -43,6 +45,17 @@ class RecipeManager:
                 step_number=step_number,
                 instructions=instructions,
             )
+        for ingredient_name, quantity, unit in ingredients:
+            matches = self.repository.find_ingredient(ingredient_name)
+            if not matches:
+                matches = self.repository.add_ingredient(ingredient_name, "fresh")
+            if matches:
+                self.repository.add_recipe_ingredient(
+                    recipe_id=recipe.recipe_id,
+                    ingredient_id=matches[0]["ingredient_id"],
+                    quantity=quantity,
+                    unit=unit,
+                )
 
     def view_recipes(self):
         recipes = self.repository.get_all()

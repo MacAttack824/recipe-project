@@ -27,9 +27,15 @@ def add_ingredient():
         if new_ingredient == "done" or new_ingredient == "":
             break
         else:
-            ingredients.append(new_ingredient)
-    filtered_ingredients = [item for item in ingredients if item not in ("")]
-    ingredients = filtered_ingredients
+            quantity = input(f"How much {new_ingredient}? Enter just the number: ")
+            try:
+                quantity = float(quantity)
+            except ValueError:
+                print("Enter a number, like 2 or 0.5. Let's try that ingredient again.")
+                continue
+            unit = input(f"What unit? (e.g., cups, ounces, or cloves): ")
+            ingredients.append((new_ingredient, quantity, unit))
+
     print("...finished adding ingredients")
     return ingredients
 
