@@ -89,6 +89,19 @@ class SupabaseRecipeRepo:
         )
         return response.data
 
+    def add_p_ingredient(self, p_ingredient_name: str, ingredient_type: str):
+        response = (
+            supabase.table("ingredients")
+            .insert(
+                {
+                    "ingredient_name": p_ingredient_name,
+                    "ingredient_type": ingredient_type,
+                }
+            )
+            .execute()
+        )
+        return response.data
+
     def find_ingredient(self, ingredient_name: str):
         response = (
             supabase.table("ingredients")
@@ -109,6 +122,23 @@ class SupabaseRecipeRepo:
                     "ingredient_id": ingredient_id,
                     "quantity": quantity,
                     "measurement_unit": unit,
+                }
+            )
+            .execute()
+        )
+        return response.data
+
+    def add_p_recipe_ingredient(
+        self, recipe_id: int, p_ingredient_id: int, p_quantity: float, p_unit: str
+    ):
+        response = (
+            supabase.table("recipe_ingredients")
+            .insert(
+                {
+                    "recipe_id": recipe_id,
+                    "ingredient_id": p_ingredient_id,
+                    "quantity": p_quantity,
+                    "measurement_unit": p_unit,
                 }
             )
             .execute()

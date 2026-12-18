@@ -12,7 +12,7 @@ recipe_manager = RecipeManager(repository=repo)
 def welcome_prompt():
     print("\nWelcome to the Recipe Manager!")
     print(
-        "You can Meal Plan, add recipes, view recipes and saved recipes, edit recipes, and delete recipes."
+        "You can Meal Plan, Add recipes, View recipes, Edit recipes, and Delete recipes."
     )
     print(
         "*******************************************************************************"

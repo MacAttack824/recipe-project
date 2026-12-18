@@ -1,6 +1,7 @@
 from recipe_directory import Recipe
 
-# from repositories.memory_recipe_repo import MemoryRecipeRepo
+
+from repositories.memory_recipe_repo import MemoryRecipeRepo
 import elements_of_recipe
 import recipe_directory
 
@@ -14,16 +15,23 @@ class RecipeManager:
         ingredients = elements_of_recipe.add_ingredient()
         for ingredient_name, quantity, unit in ingredients:
             print(f"{quantity:g} {unit} of {ingredient_name}")
+
         pantry_ingredients = elements_of_recipe.add_pantry_ingredient()
+        for p_ingredient_name, p_quantity, p_unit in pantry_ingredients:
+            print(f"{p_quantity:g} {p_unit} of {p_ingredient_name}")
+
         cook_time = elements_of_recipe.add_cook_time()
+
         steps = elements_of_recipe.add_steps()
+
         cuisine_style = elements_of_recipe.add_cuisine_style()
+
         sides = elements_of_recipe.add_sides()
+
         tags = elements_of_recipe.add_tags()
 
         recipe = Recipe(
             recipe_name=name,
-            # pantry_ingredients=pantry_ingredients,
             ingredients=ingredients,
             cook_time=cook_time,
             servings=4,
@@ -33,11 +41,10 @@ class RecipeManager:
             sides=sides,
             # tags=tags,
         )
-        # self.repository.add_recipe(recipe=recipe)
+
         saved_rows = self.repository.add_recipe(recipe=recipe)
         recipe.recipe_id = saved_rows[0]["recipe_id"]
         print(f"Saved recipe #{recipe.recipe_id}")
-        # print(f"Steps collected: {recipe.steps!r}")
         for step_number, instructions in enumerate(recipe.steps, start=1):
             self.repository.add_step(
                 recipe_id=recipe.recipe_id,
@@ -55,6 +62,20 @@ class RecipeManager:
                     quantity=quantity,
                     unit=unit,
                 )
+        for p_ingredient_name, p_quantity, p_unit in pantry_ingredients:
+            p_matches = self.repository.find_ingredient(p_ingredient_name)
+            if not p_matches:
+                p_matches = self.repository.add_p_ingredient(
+                    p_ingredient_name, "pantry"
+                )
+            if p_matches:
+                self.repository.add_p_recipe_ingredient(
+                    recipe_id=recipe.recipe_id,
+                    p_ingredient_id=p_matches[0]["ingredient_id"],
+                    p_quantity=p_quantity,
+                    p_unit=p_unit,
+                )
+
         print(f"adding recipe named {name}")
 
     def view_recipes(self):

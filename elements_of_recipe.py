@@ -1,6 +1,9 @@
+from input_validation import get_float
+
+
 def add_pantry_ingredient():
     pantry_ingredients = []
-    print("now adding pantry ingredients...")
+    print(" adding pantry ingredients...")
     while True:
         new_pantry_ingredient = input(
             "What pantry ingredients are needed? Type done to finish: "
@@ -8,18 +11,21 @@ def add_pantry_ingredient():
         if new_pantry_ingredient == "done" or new_pantry_ingredient == "":
             break
         else:
-            pantry_ingredients.append(new_pantry_ingredient)
-    filtered_pantry_ingredients = [
-        item for item in pantry_ingredients if item not in ("")
-    ]
-    pantry_ingredients = filtered_pantry_ingredients
+            p_quantity = get_float(
+                f"How much {new_pantry_ingredient} ? Enter just the number "
+            )
+            p_unit = input(
+                "What unit of measurement? (e.g., cups, ounces, or cloves): "
+            )
+            pantry_ingredients.append((new_pantry_ingredient, p_quantity, p_unit))
+
     print("...finished adding pantry ingredients")
     return pantry_ingredients
 
 
 def add_ingredient():
     ingredients = []
-    print("adding ingredients...")
+    print(" adding ingredients...")
     while True:
         new_ingredient = input(
             "What fresh ingredients do you need to purchase? Type done to finish: "
@@ -27,13 +33,8 @@ def add_ingredient():
         if new_ingredient == "done" or new_ingredient == "":
             break
         else:
-            quantity = input(f"How much {new_ingredient}? Enter just the number: ")
-            try:
-                quantity = float(quantity)
-            except ValueError:
-                print("Enter a number, like 2 or 0.5. Let's try that ingredient again.")
-                continue
-            unit = input(f"What unit? (e.g., cups, ounces, or cloves): ")
+            quantity = get_float(f"How much {new_ingredient} ? Enter just the number: ")
+            unit = input(f"What unit of measurement? (e.g., cups, ounces, or cloves) ")
             ingredients.append((new_ingredient, quantity, unit))
 
     print("...finished adding ingredients")
