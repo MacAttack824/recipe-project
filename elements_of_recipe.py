@@ -6,7 +6,7 @@ def add_pantry_ingredient():
     print(" adding pantry ingredients...")
     while True:
         new_pantry_ingredient = input(
-            "What pantry ingredients are needed? Type done to finish: "
+            "\nWhat pantry ingredients are needed? Type done to finish: "
         )
         if new_pantry_ingredient == "done" or new_pantry_ingredient == "":
             break
@@ -28,7 +28,7 @@ def add_ingredient():
     print(" adding ingredients...")
     while True:
         new_ingredient = input(
-            "What fresh ingredients do you need to purchase? Type done to finish: "
+            "\nWhat fresh ingredients do you need to purchase? Type done to finish: "
         )
         if new_ingredient == "done" or new_ingredient == "":
             break
@@ -45,7 +45,7 @@ def add_cook_time():
     while True:
         try:
             cook_time = int(
-                input("How long does this meal take to prepare? (in minutes): ")
+                input("\nHow long does this meal take to prepare? (in minutes): ")
             )
             break
         except ValueError:
@@ -57,7 +57,7 @@ def add_steps():
     steps = []
     print("Creating Steps...")
     while True:
-        new_step = input("Describe each step and hit enter. Type done to finish: ")
+        new_step = input("\nDescribe each step and hit enter. Type done to finish: ")
         if new_step == "done" or new_step == "":
             break
         else:
@@ -72,7 +72,7 @@ def add_sides():
     sides = []
     print("Creating a list of sides...")
     while True:
-        new_side = input("Add sides to go with the main dish. Type done to finish: ")
+        new_side = input("\nAdd sides to go with the main dish. Type done to finish: ")
         if new_side == "done" or new_side == "":
             break
         else:
@@ -88,7 +88,7 @@ def add_tags():
     print("Creating a list of tags...")
     while True:
         new_tag = input(
-            "Add tags that recipes can be filtered by. Type done to finish: "
+            "\nAdd tags that recipes can be filtered by. Type done to finish: "
         )
         if new_tag == "done" or new_tag == "":
             break
@@ -102,6 +102,6 @@ def add_tags():
 
 def add_cuisine_style():
     cuisine_style = input(
-        "What kind of meal is this? (Italian, Mexican, American, etc.): "
+        "\nWhat kind of meal is this? (Italian, Mexican, American, etc.): "
     )
     return cuisine_style

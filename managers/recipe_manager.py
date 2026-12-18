@@ -1,5 +1,5 @@
 from recipe_directory import Recipe
-
+from input_validation import get_float
 
 from repositories.memory_recipe_repo import MemoryRecipeRepo
 import elements_of_recipe
@@ -85,9 +85,9 @@ class RecipeManager:
             print("No recipes found.")
             return
 
-        print("\n***************************")
+        print("\n********************************************************")
         print("       SAVED RECIPES      ")
-        print("***************************")
+        print("**********************************************************")
 
         for recipe in recipes:
             print(
@@ -97,7 +97,7 @@ class RecipeManager:
                 f" - Steps: {len(recipe.steps)}"
             )
 
-        print("***************************\n")
+        print("**********************************************************\n")
 
     def delete_recipe(self, recipe_id):
         deleted = self.repository.delete_recipe(recipe_id)
@@ -106,10 +106,13 @@ class RecipeManager:
             recipe = deleted[0]
             name = recipe["recipe_name"].title()
 
-            print("\n************************")
-            print("      RECIPE DELETED")
-            print("************************")
+            print("\n*******************************************************")
+            print("               RECIPE DELETED")
+            print("*******************************************************")
             print(f"Recipe #{recipe_id}: {name} has been removed.")
-            print("************************\n")
+            print("*******************************************************\n")
         else:
             print(f"\nRecipe #{recipe_id} was not found.\n")
+
+
+# def view_recipe_details(self, recipe_id):

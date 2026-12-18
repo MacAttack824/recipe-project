@@ -1,5 +1,6 @@
 import sys
 from managers.recipe_manager import RecipeManager
+from input_validation import get_float
 
 # from repositories.memory_recipe_repo import MemoryRecipeRepo
 from repositories.supabase_recipe_repo import SupabaseRecipeRepo
@@ -12,7 +13,7 @@ recipe_manager = RecipeManager(repository=repo)
 def welcome_prompt():
     print("\nWelcome to the Recipe Manager!")
     print(
-        "You can Meal Plan, Add recipes, View recipes, Edit recipes, and Delete recipes."
+        "\nYou can Meal Plan, Add recipes, View recipes, Edit recipes, and Delete recipes."
     )
     print(
         "*******************************************************************************"
@@ -45,6 +46,10 @@ def welcome_prompt():
     elif desire.lower() == "view":
         print("Let's see what recipes we have already!")
         recipe_manager.view_recipes()
+
+        # view_recipe_details = get_float(
+        #     "Would you like more details on a recipe? Enter the ID# "
+        # )
 
     elif (
         desire == "1"
